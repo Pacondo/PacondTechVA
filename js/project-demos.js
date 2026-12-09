@@ -31,7 +31,7 @@
       fields: [['name', 'Instagram name', 'Taylor'], ['intent', 'Appointment outcome', ['Consult booked']]],
       steps: ['Comment received', 'ManyChat reply prepared', 'Booking invitation shared', 'Booking status checked', 'GoHighLevel updated'],
       run: ({ name }) => [
-        ['Instagram trigger', `@${name} commented “INFO” on the sample post.`],
+        ['Instagram trigger', `@${name} commented “GLOW” on the sample post.`],
         ['Sample direct message', `Hey ${name}! Thanks for your interest. Want to book a quick consult?`],
         ['Calendar invitation', 'A sample consultation link is shared with the contact.'],
         ['Appointment check', 'Sample consultation booking detected.'],

@@ -4,6 +4,7 @@ document.querySelectorAll('.port-gallery').forEach(gallery => {
   const screenshots = tabs.filter(tab => tab.dataset.full);
   const images = screenshots.map(tab => ({ src: tab.dataset.full, alt: tab.querySelector('img').alt }));
   const viewport = gallery.querySelector('.preview-viewport');
+  const fitWholeImage = viewport.dataset.fit === 'contain';
   const image = viewport.querySelector('img');
   const overview = gallery.querySelector('.preview-overview');
   const prev = gallery.querySelector('.gallery-prev');
@@ -27,7 +28,7 @@ document.querySelectorAll('.port-gallery').forEach(gallery => {
       const height = Number(nextImage.getAttribute('height'));
       image.width = width;
       image.height = height;
-      viewport.classList.toggle('is-tall', width / height < 1.2);
+      viewport.classList.toggle('is-tall', !fitWholeImage && width / height < 1.2);
       viewport.scrollTop = 0;
       label.textContent = `${screenshots.indexOf(tab) + 1} / ${screenshots.length} · ${nextImage.alt}`;
     } else label.textContent = 'Workflow overview · explanatory diagram';
@@ -67,6 +68,8 @@ document.querySelectorAll('.port-gallery').forEach(gallery => {
   viewport.addEventListener('keydown', event => {
     if (event.key === 'Enter') { event.preventDefault(); openViewer(viewport); }
   });
-  viewport.setAttribute('aria-label', 'Screenshot preview. Scroll tall screenshots; click or press Enter to zoom.');
+  viewport.setAttribute('aria-label', fitWholeImage
+    ? `${viewport.getAttribute('aria-label')}. Click or press Enter to zoom.`
+    : 'Screenshot preview. Scroll tall screenshots; click or press Enter to zoom.');
   select(0);
 });
